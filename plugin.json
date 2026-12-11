@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "reseassistenten",
+  "version": "0.2.2",
+  "description": "Trip planning, SAS award flights and EuroBonus for your AI agent via MCP.",
+  "author": {
+    "name": "Mindtravel",
+    "email": "reseassistenten@mindtravel.se",
+    "url": "https://mindtravel.se"
+  },
+  "homepage": "https://reseassistenten.se/en/ai-assistant",
+  "license": "MIT",
+  "keywords": [
+    "travel",
+    "trips",
+    "bookings",
+    "itinerary",
+    "sas",
+    "eurobonus",
+    "reseassistenten"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ReseAssistenten",
+        "developerName": "Mindtravel",
+        "category": "Travel",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "shortDescription": "Your whole trip in one place",
+        "longDescription": "ReseAssistenten keeps your whole trip in one place and connects it to your AI agent: flights, hotels, trains, rental cars, activities and travel documents in one timeline. The agent can show what is next on your itinerary, add bookings from a booking reference or by hand, check that a trip is in order with Resekontroll, and help you plan with SAS award flights in Europe and on Longhaul routes, award seat watches and your EuroBonus status, with exactly the permissions you have on the web. Access uses OAuth with login and consent on ReseAssistenten, and no secret is stored in the agent. Everything is scoped to your own data. Read access is always granted; Write, Delete and Share are separate permissions, off by default, and every delete or share action needs an explicit confirmation. Booking references (PNR) and document details stay hidden unless you turn them on in ReseAssistenten. Passport, visa and entry information is general information, not professional immigration advice.",
+        "websiteURL": "https://reseassistenten.se/en/ai-assistant",
+        "supportURL": "https://reseassistenten.se/en/help",
+        "privacyPolicyURL": "https://reseassistenten.se/privacy",
+        "termsOfServiceURL": "https://reseassistenten.se/terms",
+        "logo": "./icon.png",
+        "composerIcon": "./icon.png",
+        "defaultPrompt": "What's next on my trip, and is everything in order before I leave?"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the signed-in user's upcoming trips.",
+              "prompt": "Show my upcoming trips.",
+              "tools_triggered": "list_trips",
+              "expected_behavior": "Calls list_trips and returns the user's upcoming trips with destinations and dates."
+            },
+            {
+              "description": "Run the trip-readiness review (Resekontroll) on a trip and summarise what needs attention.",
+              "prompt": "Run Resekontroll on my next trip and tell me what needs attention before I go.",
+              "tools_triggered": "get_trip_resekontroll",
+              "expected_behavior": "Resolves the trip, calls get_trip_resekontroll (and get_entry_requirements), and returns a prioritised action list."
+            },
+            {
+              "description": "Report EuroBonus level-point progress and the gap to the next tier.",
+              "prompt": "How many EuroBonus level points until Gold, and the cheapest way to get there?",
+              "tools_triggered": "eurobonus_status",
+              "expected_behavior": "Calls eurobonus_status and returns current and projected level points, the gap to Gold, and the lowest-cost card-spend option."
+            },
+            {
+              "description": "Search SAS intercontinental award availability for a route, cabin and month.",
+              "prompt": "Find SAS business-class award seats from Stockholm to Tokyo in March.",
+              "tools_triggered": "search_longhaul_awards",
+              "expected_behavior": "Calls search_longhaul_awards for ARN to HND in BUSINESS and returns an award calendar with points, taxes and booking links."
+            },
+            {
+              "description": "Search SAS Europe award availability for a route and month.",
+              "prompt": "Are there SAS award seats from Stockholm to Nice in June?",
+              "tools_triggered": "search_europe_awards",
+              "expected_behavior": "Calls search_europe_awards for ARN to NCE in June and returns the dates with award seats, points and booking links."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Live weather is not a ReseAssistenten capability; the plugin should not trigger.",
+              "prompt": "What's the weather in Tokyo right now?"
+            },
+            {
+              "description": "Purchases and paid bookings are never available through the connector; it should not trigger to buy or pay.",
+              "prompt": "Book and pay for a flight to Paris for me."
+            },
+            {
+              "description": "General text translation is unrelated to the user's travel data; the plugin should not trigger.",
+              "prompt": "Translate this paragraph into French for me."
+            }
+          ]
+        }
+      }
+    }
+  }
+}

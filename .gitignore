@@ -1,0 +1,19 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+*~
+
+# Secrets / local env (never commit)
+.env
+.env.*
+
+# Build output
+dist/
+node_modules/
+*.zip
+
+# Local ops (never published): submission package holds demo creds + internal notes
+SUBMISSION-CHATGPT.md
+.webhook-secret
